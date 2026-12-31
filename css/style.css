@@ -1,0 +1,163 @@
+/* Renkler: ui-ux-pro-max "Space Tech / Aerospace" paleti. Yazı: Archivo, başlıklar geniş kesim */
+:root{
+  --zemin:#0B0B10; --yazi:#F8FAFC; --soluk:#A9B4C6; --cizgi:rgba(248,250,252,.2);
+  --mavi:#3B82F6; --acik-mavi:#93BBFF; --rota:112px; --ust:60px; --kenar:clamp(20px,5vw,84px);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--zemin);color-scheme:dark}
+body{font:400 1.0625rem/1.55 Archivo,system-ui,sans-serif;color:var(--yazi)}
+a{color:var(--acik-mavi);text-underline-offset:.2em}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--yazi);outline-offset:3px}
+h1,h2,.unvan{font-stretch:125%;text-wrap:balance}
+h1{font-size:clamp(2.75rem,5.6vw,5.4rem);line-height:.96;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,2.7vw,2.6rem);line-height:1.08;font-weight:700;letter-spacing:-.012em}
+h2.buyuk{font-size:clamp(2.2rem,4.4vw,4.2rem);line-height:1}
+h3{font-size:1.125rem;line-height:1.35;font-weight:600}
+p{text-wrap:pretty}
+.govde p{margin-top:.75em}
+.govde h2+p{margin-top:.5em}
+.unvan{font-weight:600;font-size:1.0625rem;line-height:1.35}
+.govde .unvan{margin-top:1.1em}
+.gorev,.ne-zaman{color:var(--soluk)}
+.tarih,dd span{white-space:nowrap}
+.govde>h3{margin-top:1.4em}
+.soz{font-weight:600}
+.foto{width:104px;height:104px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--yazi);flex:none}
+.kimlik{display:flex;align-items:center;gap:20px}
+.buton{display:inline-block;padding:14px 26px;background:var(--yazi);color:#0F172A;font-weight:600;text-decoration:none;border-radius:4px;transition:background-color .2s}
+.buton:hover{background:#D7E4FB}
+.govde .buton{margin-top:.6em}
+.butonlar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.butonlar .duz{padding:12px 0;margin-top:.6em}
+.ipucu{color:var(--soluk);font-size:.9375rem}
+.dokunmali{display:none}
+@media (hover:none){.dokunmali{display:inline}.fareli{display:none}}
+
+/* Açılan adımlar */
+.adimlar{margin-top:22px;border-bottom:1px solid var(--cizgi)}
+.adim{border-top:1px solid var(--cizgi)}
+.adim h3 button{display:flex;width:100%;min-height:46px;align-items:center;gap:12px;text-align:left;color:var(--soluk);font-weight:600;transition:color .2s}
+.adim h3 button::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none;transition:background-color .2s}
+.adim h3 button:hover,.adim.acik h3 button{color:var(--yazi)}
+.adim.acik h3 button::before{background:var(--mavi);border-color:var(--mavi)}
+.adim h3 button:focus-visible{outline-offset:-3px}
+.ic>div{padding:0 0 16px 21px}
+.ic p:first-child{margin-top:0}
+.ic dl{display:grid;gap:7px;font-size:.96875rem;line-height:1.42}
+.ic dl>div{display:grid;grid-template-columns:8.2rem 1fr;gap:12px}
+dt{color:var(--soluk)}
+dd{margin:0}
+
+/* Üst satır */
+.ust{display:flex;align-items:center;gap:4px;height:var(--ust);padding:0 var(--kenar)}
+.ust .ad{font-weight:600;font-stretch:125%;color:var(--yazi);text-decoration:none;margin-right:auto;padding:12px 0}
+.dugme{min-width:44px;height:44px;display:grid;place-items:center;font-weight:600;border-radius:4px;transition:background-color .2s}
+.dugme:hover,.ok:hover{background:rgba(248,250,252,.14)}
+.dugme svg,.ok svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sur,.duruk .dur{display:none}
+.duruk .sur{display:inline}
+
+/* JavaScript ya da WebGL2 yoksa: bütün duraklar alt alta, düz bir sayfa */
+html:not(.js) :is(#uzay,.perde,#etiketler,.yalniz-js,.ok,.simdi,.yay,.isaret){display:none}
+html:not(.js) main{padding:0 var(--kenar) 60px;max-width:46rem}
+html:not(.js) .durak{padding:56px 0 0}
+html:not(.js) .rota{padding:0 var(--kenar) 40px}
+html:not(.js) .rota ol{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
+html:not(.js) .adim h3 button{color:var(--yazi);cursor:default}
+
+/* Uzay görünümü: sayfa kaymaz, duraklar üst üste durur */
+.js,.js body{height:100%;overflow:hidden;overscroll-behavior:none}
+#uzay{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#uzay.tutuldu{cursor:grabbing}
+.js .perde,.js .perde::after{position:fixed;inset:0;pointer-events:none}
+.js .perde{background:linear-gradient(180deg,rgba(11,11,16,.72),transparent 96px),linear-gradient(0deg,rgba(11,11,16,.94),rgba(11,11,16,.68) 90px,transparent 190px),linear-gradient(90deg,rgba(11,11,16,.84),rgba(11,11,16,.6) 26%,transparent 50%)}
+/* İstasyon duraklarında yazının arkası daha koyu: açık renkli parçalar metni bozmasın */
+.js .perde::after{content:"";background:linear-gradient(90deg,rgba(11,11,16,.94) 24%,rgba(11,11,16,.8) 36%,transparent 52%);opacity:0;transition:opacity .8s}
+.js:is([data-durak="1"],[data-durak="2"],[data-durak="3"],[data-durak="4"]) .perde::after{opacity:1}
+.js .ust{position:fixed;z-index:5;inset:0 0 auto}
+.js[data-durak="0"] .ust .ad{visibility:hidden}
+.js .durak{position:fixed;z-index:3;left:var(--kenar);width:min(28rem,36vw);top:var(--ust);bottom:var(--rota);display:flex;overflow:auto;touch-action:pan-y;-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),transparent);mask-image:linear-gradient(#000 calc(100% - 26px),transparent);scrollbar-width:thin;scrollbar-color:var(--cizgi) transparent;
+  visibility:hidden;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s,visibility 0s .2s}
+.js .durak.acik{visibility:visible;opacity:1;transform:none;transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.js .govde{margin:auto 0;width:100%;padding:12px 8px 26px 0}
+.js #baslangic,.js #iletisim{width:min(34rem,42vw)}
+.js .ic{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.js .ic>div{overflow:hidden;min-height:0;padding-block:0}
+.js .ic>div::after{content:"";display:block;height:16px}
+.js .adim.acik .ic{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),visibility 0s}
+
+/* 3B noktaların etiketleri */
+#etiketler{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.etiket{position:absolute;left:0;top:0;white-space:nowrap;font-size:.875rem;font-weight:600;line-height:1.3;opacity:0;visibility:hidden;text-shadow:0 0 6px var(--zemin),0 0 2px var(--zemin)}
+.etiket.karar{padding:4px 14px;font-size:1.125rem;background:var(--zemin);border:2px solid;text-shadow:none}
+.etiket.iyi{color:#4ADE80}.etiket.kotu{color:#F87171}
+.etiket.hedef{pointer-events:auto;min-height:44px;padding:4px 8px;text-align:center;color:var(--yazi)}
+.etiket.hedef small{display:block;font-weight:400;font-size:.8125rem;color:var(--soluk)}
+.etiket.hedef:hover span{text-decoration:underline;text-underline-offset:.2em}
+
+/* Rota çubuğu: duraklar yörünge yayının üstünde */
+.js .rota{position:fixed;z-index:5;inset:auto 0 0;height:var(--rota);padding:0 calc(var(--kenar) - 12px) env(safe-area-inset-bottom);display:flex;align-items:center;gap:12px}
+.ok{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background-color .2s,opacity .2s}
+.ok[aria-disabled=true]{opacity:.3}
+.js .yol{position:relative;flex:1;height:72px;min-width:0}
+.yay{position:absolute;left:0;top:18px;width:100%;height:14px;overflow:visible}
+.yay path{fill:none;stroke:rgba(248,250,252,.36);stroke-width:2;vector-effect:non-scaling-stroke}
+.js .rota ol{position:absolute;inset:0;display:flex;list-style:none;padding:0}
+.js .rota li{flex:1;min-width:0;--y:calc((var(--k) - 3.5)*(var(--k) - 3.5)*.875px)}
+.js .rota li a{position:relative;display:block;height:100%;padding-top:44px;text-align:center;font-size:.9375rem;line-height:1.3;color:var(--soluk);text-decoration:none;transition:color .2s;border-radius:4px}
+.js .rota li a span{display:block;transform:translateY(calc(var(--y) - 8px));white-space:nowrap}
+.js .rota i{position:absolute;left:50%;top:18px;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--zemin);border:2px solid var(--soluk);transform:translateY(var(--y));transition:background-color .2s,border-color .2s}
+.js .rota a:hover{color:var(--yazi)}
+.js .rota a:hover i{border-color:var(--yazi)}
+.js .rota a[aria-current]{color:var(--yazi);font-weight:600}
+.js .rota .gecti i{background:var(--mavi);border-color:var(--mavi)}
+.js .rota a[aria-current] i{opacity:0}
+.isaret{position:absolute;z-index:1;pointer-events:none;top:18px;left:calc((var(--r,0) + .5)*12.5%);width:34px;height:14px;margin:-12px 0 0 -17px;transform:translateY(calc((var(--r,0) - 3.5)*(var(--r,0) - 3.5)*.875px)) rotate(calc((var(--r,0) - 3.5)*1.1deg));fill:var(--yazi)}
+.isaret circle{stroke:var(--zemin);stroke-width:1.4}
+.simdi{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media (max-height:760px) and (min-width:900px){
+  :root{--rota:96px;--ust:52px}
+  body{font-size:1rem}
+  .ic dl{font-size:.9375rem;gap:5px}
+  .adimlar{margin-top:14px}
+  .adim h3 button{min-height:40px}
+  .js .govde{padding:2px 8px 16px 0}
+}
+@media (max-width:1240px){
+  .ic dl>div{grid-template-columns:6.9rem 1fr;gap:10px}
+  dd .uzun{white-space:normal}
+}
+/* Dar ekran: sahne üstte, metin altta */
+@media (max-width:899px){
+  :root{--rota:88px;--ust:52px}
+  .js .durak,.js #baslangic,.js #iletisim{left:0;right:0;width:auto;top:40%;padding:0 var(--kenar)}
+  .js .govde{margin:0 auto 0 0;padding:0 0 26px;max-width:40rem}
+  .js .perde{background:linear-gradient(180deg,rgba(11,11,16,.82),transparent 88px),linear-gradient(0deg,var(--zemin) calc(60% - 50px),rgba(11,11,16,.72) 60%,transparent calc(60% + 60px))}
+  .js .perde::after{display:none}
+  .js .rota{gap:4px;padding:0 8px env(safe-area-inset-bottom)}
+  .js .rota li a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .simdi{position:static;width:auto;height:auto;clip-path:none;text-align:center;font-weight:600;font-size:.9375rem;line-height:1.3;padding-top:2px}
+  .simdi small{font-weight:400;font-size:inherit;color:var(--soluk)}
+  .yay,.isaret{top:44px}
+  .js .rota ol{top:26px}
+  h1{font-size:clamp(2.5rem,11.5vw,4rem)}
+  .foto{width:84px;height:84px}
+  .adimlar{margin-top:14px}
+}
+/* Yatay tutulan telefon ve kısa pencere (aynı koşul main.js içinde de var) */
+@media (max-width:950px) and (max-height:700px) and (min-aspect-ratio:1/1){
+  :root{--rota:66px;--ust:44px}
+  body{font-size:.9375rem}
+  .js .durak,.js #baslangic,.js #iletisim{left:var(--kenar);right:auto;width:44vw;top:var(--ust);padding:0}
+  .js .govde{margin:auto 0}
+  .js .perde{background:linear-gradient(0deg,rgba(11,11,16,.9),transparent 120px),linear-gradient(90deg,rgba(11,11,16,.9),rgba(11,11,16,.7) 36%,transparent 58%)}
+  h1{font-size:2.4rem}h2,h2.buyuk{font-size:1.5rem}
+  .js .yol{height:60px}
+  .yay,.isaret{top:34px}
+  .js .rota ol{top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,.js .durak,.js .durak.acik,.js .ic,.js .adim.acik .ic{transition-duration:0s!important;transition-delay:0s!important}
+}

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Ali Efe Uçak | Automation &amp; Digitalization Engineer">Ali Efe Uçak | Otomasyon ve Dijitalleşme Mühendisi</title>
+<meta name="description" content="Ali Efe Uçak, otomotiv üretim hatlarında PLC programlama, devreye alma ve MES entegrasyonu üzerine çalışan otomasyon ve dijitalleşme mühendisi.">
+<meta name="author" content="Ali Efe Uçak">
+<meta name="theme-color" content="#0B0B10">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ali Efe Uçak | Otomasyon ve Dijitalleşme Mühendisi">
+<meta property="og:description" content="Üniversiteden bugüne, yörüngede bir kariyer rotası. Yola çıkın.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- ADRES: bu bölümü yayin-adresi.ps1 yazar -->
+<link rel="canonical" href="https://aliefeucak.com.tr/">
+<meta property="og:url" content="https://aliefeucak.com.tr/">
+<meta property="og:image" content="https://aliefeucak.com.tr/assets/paylasim.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Ali Efe Uçak","jobTitle":"Otomasyon ve Dijitalleşme Mühendisi","url":"https://aliefeucak.com.tr/","image":"https://aliefeucak.com.tr/assets/foto.jpg","sameAs":["https://www.linkedin.com/in/aliefeucak"]}
+</script>
+<!-- /ADRES -->
+<link rel="icon" href="assets/ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="js/geometri.js" defer></script>
+<script src="js/modeller.js" defer></script>
+<script src="js/motor.js" defer></script>
+<script src="js/sahne.js" defer></script>
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- 3B sahne. Anlattığı her şey aşağıdaki bölümlerde yazıyla da var -->
+<canvas id="uzay" aria-hidden="true"></canvas>
+<div class="perde" aria-hidden="true"></div>
+<div id="etiketler"></div>
+
+<header class="ust">
+  <a class="ad" href="#baslangic">Ali Efe Uçak</a>
+  <button class="dugme yalniz-js" id="oynat" type="button" aria-label="Hareketi durdur"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="dur" d="M9 6v12M15 6v12"/><path class="sur" d="M8 5.5l10 6.5-10 6.5z"/></svg></button>
+  <button class="dugme" id="dil" type="button" aria-label="Switch to English">EN</button>
+</header>
+
+<main>
+
+  <section class="durak" id="baslangic" data-ad="Başlangıç" data-ad-en="Start">
+    <div class="govde">
+      <h1>Ali Efe Uçak</h1>
+      <p class="unvan" data-en="Automation &amp; Digitalization Engineer">Otomasyon ve Dijitalleşme Mühendisi</p>
+      <p data-en="I work on both sides of a production line: the PLC software that runs it and the systems that carry its data to MES.">Üretim hatlarının hem PLC hem de veri tarafında çalışıyorum: makineyi programlamaktan, ürettiği veriyi MES’e taşımaya kadar.</p>
+      <p class="yalniz-js"><button class="buton" id="yola" type="button" data-en="Start the journey">Yola çıkın</button></p>
+      <p class="ipucu yalniz-js"><span class="fareli" data-en="Travel with the arrow keys or the route below. Drag to look around.">Ok tuşlarıyla ya da aşağıdaki rotayla ilerleyin. Etrafa bakmak için sürükleyin.</span><span class="dokunmali" data-en="Swipe to travel, drag slowly to look around.">İlerlemek için hızlıca kaydırın, etrafa bakmak için yavaşça sürükleyin.</span></p>
+    </div>
+  </section>
+
+  <section class="durak" id="universite" data-ad="Üniversite" data-ad-en="University">
+    <div class="govde">
+      <h2 data-en="Manisa Celal Bayar University">Manisa Celal Bayar Üniversitesi</h2>
+      <p class="gorev"><span data-en="Mechatronics Engineering,">Mekatronik Mühendisliği,</span> <span class="tarih">2019 – 2024,</span> <span class="tarih" data-en="GPA 3.26 / 4.00">GNO 3.26 / 4.00</span></p>
+      <div class="adimlar">
+      <article class="adim acik" data-adim="1">
+        <h3><button type="button" aria-expanded="true" aria-controls="universite-1"><span data-en="Graduation project">Bitirme projesi</span></button></h3>
+        <div class="ic" id="universite-1"><div>
+          <p data-en="I modeled a DC motor in MATLAB Simulink and controlled it from a Delta PLC with the PID parameters I found. Then I compared its stability under load with that of a servo motor on a Delta drive.">Bir DC motorun modelini MATLAB Simulink’te çıkardım, bulduğum PID parametreleriyle motoru Delta PLC’den kontrol ettim. Sonra yük altındaki kararlılığını, Delta sürücüyle çalışan bir servo motorunkiyle karşılaştırdım.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="2">
+        <h3><button type="button" aria-expanded="false" aria-controls="universite-2"><span>TÜBİTAK Efficiency Challenge</span></button></h3>
+        <div class="ic" id="universite-2"><div>
+          <p data-en="For this electric vehicle competition I worked on the car’s on-board charger (OBC) and insulation monitoring device.">Bu elektrikli araç yarışmasında aracın yerleşik şarj ünitesi (OBC) ve izolasyon izleme cihazı üzerinde çalıştım.</p>
+        </div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="durak" id="robo" data-ad="ROBO" data-ad-en="ROBO">
+    <div class="govde">
+      <h2>ROBO Automation</h2>
+      <p class="gorev"><span data-en="PLC Programmer (intern),">PLC Programcısı (stajyer),</span> <span class="tarih" data-en="July – August 2022">Temmuz – Ağustos 2022</span></p>
+      <h3 data-en="First, the offline program">Önce offline program</h3>
+      <p data-en="During my internship I developed and checked the offline program for a new vehicle project at Ford Otosan.">Stajımda Ford Otosan’ın yeni bir araç projesi için offline programı geliştirdim ve kontrol ettim.</p>
+      <p data-en="Offline programming means preparing the software before connecting to the machine. That’s why everything at this station is still a hologram.">Offline programlama, yazılımı makineye bağlanmadan önce hazırlamak demek. Bu istasyondaki her şey bu yüzden henüz hologram.</p>
+    </div>
+  </section>
+
+  <section class="durak" id="simcotec" data-ad="Simcotec">
+    <div class="govde">
+      <h2>Simcotec</h2>
+      <p class="gorev"><span data-en="Automation Engineer,">Otomasyon Mühendisi,</span> <span class="tarih" data-en="June 2023 – November 2025">Haziran 2023 – Kasım 2025</span></p>
+      <div class="adimlar">
+      <article class="adim acik" data-adim="1">
+        <h3><button type="button" aria-expanded="true" aria-controls="simcotec-1"><span data-en="Underbody and transfer lines">Underbody ve transfer hatları</span></button></h3>
+        <div class="ic" id="simcotec-1"><div>
+          <p class="ne-zaman" data-en="Ford Otosan new vehicle project, June 2023 – January 2024">Ford Otosan yeni araç projesi, Haziran 2023 – Ocak 2024</p>
+          <p data-en="I took part in the online programming and commissioning of these lines.">Bu hatların online programlanmasında ve devreye alınmasında görev aldım.</p>
+          <p data-en="For more than two years I worked on body shop lines, from offline programming in TIA Portal to commissioning, troubleshooting and maintenance support.">İki yılı aşkın süre body shop (gövde) hatlarında, TIA Portal’da offline programlamadan devreye almaya, arıza gidermeden bakım desteğine kadar farklı aşamalarda çalıştım.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="2">
+        <h3><button type="button" aria-expanded="false" aria-controls="simcotec-2"><span data-en="Welding lines, 30% faster">Kaynak hatları, %30 daha hızlı</span></button></h3>
+        <div class="ic" id="simcotec-2"><div>
+          <p class="ne-zaman" data-en="Ford Otosan new vehicle project, January 2024 – February 2025">Ford Otosan yeni araç projesi, Ocak 2024 – Şubat 2025</p>
+          <p data-en="I programmed and commissioned the lines and managed their automation processes. I also took part in the improvements that raised production speed by 30%.">Hatları programlayıp devreye aldım, otomasyon süreçlerini yönettim. Üretim hızını %30&nbsp;artıran iyileştirmelerde de görev aldım.</p>
+          <p data-en="We had the robots enter the fixtures earlier, so operations ran in parallel and the cycle time dropped.">Robotların fikstüre giriş zamanını öne çektik, işlemler aynı anda ilerledi ve çevrim süresi kısaldı.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="3">
+        <h3><button type="button" aria-expanded="false" aria-controls="simcotec-3"><span data-en="Programming standards">Programlama standartları</span></button></h3>
+        <div class="ic" id="simcotec-3"><div>
+          <p class="ne-zaman" data-en="Ford Otosan new vehicle project, February – June 2025">Ford Otosan yeni araç projesi, Şubat – Haziran 2025</p>
+          <p data-en="I helped develop the PLC and HMI programming standards used in the project.">Projenin PLC ve HMI programlama standartlarının geliştirilmesine katkı sağladım.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="4">
+        <h3><button type="button" aria-expanded="false" aria-controls="simcotec-4"><span data-en="Standards conversion">Standart dönüşümü</span></button></h3>
+        <div class="ic" id="simcotec-4"><div>
+          <p data-en="I took part in the standards conversion project at Ford Otosan’s Gölcük plant.">Ford Otosan’ın Gölcük fabrikasındaki standart dönüşüm projesinde yer aldım.</p>
+        </div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="durak" id="toyotetsu" data-ad="Toyotetsu">
+    <div class="govde">
+      <h2>Toyotetsu</h2>
+      <p class="gorev"><span data-en="R&amp;D Automation Engineer,">Ar-Ge Otomasyon Mühendisi,</span> <span class="tarih" data-en="November 2025 – present">Kasım 2025 – bugün</span></p>
+      <div class="adimlar">
+      <article class="adim acik" data-adim="1">
+        <h3><button type="button" aria-expanded="true" aria-controls="toyotetsu-1"><span data-en="From the machine to MES">Makineden MES’e</span></button></h3>
+        <div class="ic" id="toyotetsu-1"><div>
+          <p data-en="I work on automation and smart factory projects for welding, laser and press lines.">Kaynak, lazer ve pres hatlarında otomasyon ve akıllı fabrika projelerinde çalışıyorum.</p>
+          <p data-en="I collect production data from the PLCs on the shop floor with OPC UA and KEPServerEX and transfer it to MES. I track cycle time, part counts and downtime, and turn them into something the team can use every day.">Sahadaki PLC’lerden OPC UA ve KEPServerEX ile üretim verisi topluyor, MES’e aktarıyorum. Çevrim süresi, adet ve duruş verilerini takip edip günlük üretimde kullanılır hale getiriyorum.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="2">
+        <h3><button type="button" aria-expanded="false" aria-controls="toyotetsu-2"><span data-en="Older machines">Eski makineler</span></button></h3>
+        <div class="ic" id="toyotetsu-2"><div>
+          <p data-en="I connect older machines to the same system. I also play an active role in developing the standard PLC software we use for MES integration.">Eski makineleri de aynı sisteme bağlıyorum. MES entegrasyonunda kullandığımız standart PLC yazılımının geliştirilmesinde aktif rol alıyorum.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="3">
+        <h3><button type="button" aria-expanded="false" aria-controls="toyotetsu-3"><span data-en="Camera inspection">Kameralı kalite kontrol</span></button></h3>
+        <div class="ic" id="toyotetsu-3"><div>
+          <p data-en="I work on the AI-based camera system that checks quality on the press line.">Pres hattında kaliteyi kontrol eden yapay zeka tabanlı kamera sistemi üzerinde çalışıyorum.</p>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="4">
+        <h3><button type="button" aria-expanded="false" aria-controls="toyotetsu-4"><span data-en="Standards and the shop floor">Standartlar ve saha</span></button></h3>
+        <div class="ic" id="toyotetsu-4"><div>
+          <p data-en="I help set the software and hardware standards for new automation projects, and I take part in Kaizen and 5S work on the shop floor.">Yeni otomasyon projelerinin yazılım ve donanım standartlarının belirlenmesine katkı sağlıyor, sahadaki Kaizen ve 5S çalışmalarına katılıyorum.</p>
+        </div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="durak" id="yetkinlikler" data-ad="Yetkinlikler" data-ad-en="Skills">
+    <div class="govde">
+      <h2 data-en="Skills">Yetkinlikler</h2>
+      <div class="adimlar">
+      <article class="adim acik" data-adim="1">
+        <h3><button type="button" aria-expanded="true" aria-controls="yetkinlikler-1"><span data-en="Control">Kontrol</span></button></h3>
+        <div class="ic" id="yetkinlikler-1"><div>
+          <dl>
+            <div><dt>Siemens PLC</dt><dd><span>S7-300</span>, <span>S7-1200</span>, <span>S7-1500</span>, <span>S7-1500F Safety</span> <span data-en="(advanced)">(ileri düzey)</span></dd></div>
+            <div><dt>Omron</dt><dd>CJ, NX, CP1L</dd></div>
+            <div><dt>Mitsubishi</dt><dd data-en="Q and F series">Q ve F serisi</dd></div>
+            <div><dt data-en="PLC software">PLC yazılımları</dt><dd><span>TIA Portal</span>, <span class="uzun">SIMATIC Manager (STEP 7)</span>, <span>Sysmac Studio</span>, <span>CX-Programmer</span>, <span>GX Works2</span>, <span>GX Works3</span></dd></div>
+            <div><dt data-en="PLC languages">PLC dilleri</dt><dd>SCL, STL, Ladder Diagram, <span>SFC (S7-GRAPH)</span></dd></div>
+            <div><dt>HMI / SCADA</dt><dd>Siemens HMI, Siemens SCADA, <span>WinCC Unified</span></dd></div>
+            <div><dt data-en="Networks">Haberleşme</dt><dd>PROFINET, EtherNet/IP</dd></div>
+          </dl>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="2">
+        <h3><button type="button" aria-expanded="false" aria-controls="yetkinlikler-2"><span data-en="Data and software">Veri ve yazılım</span></button></h3>
+        <div class="ic" id="yetkinlikler-2"><div>
+          <dl>
+            <div><dt data-en="Digitalization">Dijitalleşme</dt><dd data-en="MES integration, OPC UA, KEPServerEX, SQL, shop floor data collection, production tracking, AI-based visual quality inspection">MES entegrasyonu, OPC UA, KEPServerEX, SQL, sahadan veri toplama, üretim takibi, yapay zeka tabanlı görsel kalite kontrol</dd></div>
+            <div><dt data-en="Programming">Programlama</dt><dd>Python, C, C#</dd></div>
+          </dl>
+        </div></div>
+      </article>
+      <article class="adim" data-adim="3">
+        <h3><button type="button" aria-expanded="false" aria-controls="yetkinlikler-3"><span data-en="Shop floor, training and languages">Saha, eğitim ve diller</span></button></h3>
+        <div class="ic" id="yetkinlikler-3"><div>
+          <dl>
+            <div><dt data-en="Drives and electrical">Sürücü ve elektrik</dt><dd data-en="Siemens G120, SEW drives, EPLAN, PCB design">Siemens G120, SEW sürücüler, EPLAN, PCB tasarımı</dd></div>
+            <div><dt data-en="Robots">Robotik</dt><dd><span data-en="KUKA robots">KUKA robotlar</span> <span data-en="(basic)">(temel düzey)</span></dd></div>
+            <div><dt data-en="Lean production">Yalın üretim</dt><dd>Kaizen, 5S</dd></div>
+            <div><dt data-en="Certificate">Sertifika</dt><dd data-en="Pilz Machine Safety Training (Toyotetsu)">Pilz Makine Emniyeti Eğitimi (Toyotetsu)</dd></div>
+            <div><dt data-en="Languages">Diller</dt><dd data-en="Turkish (native), English (B1)">Türkçe (ana dil), İngilizce (B1)</dd></div>
+          </dl>
+        </div></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="durak" id="hakkimda" data-ad="Hakkımda" data-ad-en="About">
+    <div class="govde">
+      <div class="kimlik">
+        <img class="foto" src="assets/foto.jpg" width="640" height="640" alt="Ali Efe Uçak">
+        <h2 data-en="About me">Hakkımda</h2>
+      </div>
+      <p data-en="I’m a mechatronics engineer. I’ve worked in the automotive industry since 2023, mostly on the PLC and software side.">Mekatronik mühendisiyim. 2023’ten beri otomotivde, ağırlıklı olarak PLC ve yazılım tarafında çalışıyorum.</p>
+      <p data-en="My interest in automation started with an engineering documentary about a production line full of KUKA robots. Later, at Simcotec, I got to work on lines with KUKA robots myself.">Otomasyon merakım bir mühendislik belgeseliyle başladı: KUKA robotlarının çalıştığı bir üretim hattını izliyordum. Sonra Simcotec’te KUKA robotlu hatlarda kendim çalıştım.</p>
+      <p data-en="Outside work I do fitness and fix whatever breaks at home. Films, series and coffee are never far away.">İş dışında fitness yapıyorum, evde bozulan ne varsa tamir ediyorum. Film, dizi ve kahve de eksik olmaz.</p>
+      <p class="soz" data-en="“The difficult we do immediately. The impossible takes a little longer.”">“Zoru hemen yaparız, imkânsız ise biraz zaman alır.”</p>
+    </div>
+  </section>
+
+  <section class="durak" id="iletisim" data-ad="İletişim" data-ad-en="Contact">
+    <div class="govde">
+      <h2 class="buyuk" data-en="The line is ready, let’s talk">Hat hazır, konuşalım</h2>
+      <p data-en="If you’d like to talk about PLCs, commissioning or digitalization, drop me a line.">PLC, devreye alma ya da dijitalleşme üzerine konuşmak isterseniz bana yazın.</p>
+      <p class="butonlar"><a class="buton" href="mailto:aliefeucak0@gmail.com">aliefeucak0@gmail.com</a> <a class="duz" href="https://www.linkedin.com/in/aliefeucak">LinkedIn</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ROTA: işaretin yerini (--r) sahne.js verir -->
+<nav class="rota" aria-label="Rota" data-en-label="Route">
+  <button class="ok" id="geri" type="button" aria-label="Önceki" data-en-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="yol">
+    <p class="simdi" id="simdi" aria-live="polite"></p>
+    <svg class="yay" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14Q50 -14 100 14"/></svg>
+    <svg class="isaret" viewBox="0 0 34 14" aria-hidden="true"><path d="M1 11V7.6l4-.9L9 2h10.5l5 4.6 7 1.2 1.5 1.6V11z"/><circle cx="8" cy="11" r="2.6"/><circle cx="26" cy="11" r="2.6"/></svg>
+    <ol>
+      <li style="--k:0"><a href="#baslangic"><i></i><span data-en="Start">Başlangıç</span></a></li>
+      <li style="--k:1"><a href="#universite"><i></i><span data-en="University">Üniversite</span></a></li>
+      <li style="--k:2"><a href="#robo"><i></i><span>ROBO</span></a></li>
+      <li style="--k:3"><a href="#simcotec"><i></i><span>Simcotec</span></a></li>
+      <li style="--k:4"><a href="#toyotetsu"><i></i><span>Toyotetsu</span></a></li>
+      <li style="--k:5"><a href="#yetkinlikler"><i></i><span data-en="Skills">Yetkinlikler</span></a></li>
+      <li style="--k:6"><a href="#hakkimda"><i></i><span data-en="About">Hakkımda</span></a></li>
+      <li style="--k:7"><a href="#iletisim"><i></i><span data-en="Contact">İletişim</span></a></li>
+    </ol>
+  </div>
+  <button class="ok" id="ileri" type="button" aria-label="Sonraki" data-en-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+</body>
+</html>

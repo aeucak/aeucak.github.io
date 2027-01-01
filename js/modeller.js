@@ -101,7 +101,7 @@ const Model = (() => {
     }
   }
 
-  // --- Pres, sunucu, eski makine ---
+  // --- Pres, sunucu, MES ekranı ---
   S.presGovde = topla(
     [kutu(-1.15, -0.85, 0, 1.15, 0.85, 0.75, R.beyaz)], [kutu(-0.75, -0.55, 0.75, 0.75, 0.55, 0.98, R.celik)],
     ...[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [kutu(a * 1.0 - 0.13, b * 0.7 - 0.13, 0.75, a * 1.0 + 0.13, b * 0.7 + 0.13, 2.7, R.acik)]),
@@ -113,8 +113,6 @@ const Model = (() => {
   S.mes = topla([kutu(-1.35, -0.06, 0.95, 1.35, 0.06, 2.5, R.beyaz)], [kutu(-0.12, -0.02, 0.5, 0.12, 0.1, 0.95, R.celik)], [kutu(-1.0, -0.6, 0.42, 1.0, 0.3, 0.5, R.beyaz)], [kutu(-0.9, -0.5, 0, -0.8, 0.2, 0.42, R.celik)], [kutu(0.8, -0.5, 0, 0.9, 0.2, 0.42, R.celik)],
     [cizgiler([[[-1.25, -0.065, 1.05], [1.25, -0.065, 1.05]], [[1.25, -0.065, 1.05], [1.25, -0.065, 2.4]], [[1.25, -0.065, 2.4], [-1.25, -0.065, 2.4]], [[-1.25, -0.065, 2.4], [-1.25, -0.065, 1.05]]])]);
   S.cubukBir = kutu(0, 0, 0, 1, 0.02, 1, R.yesil);
-  S.eski = topla([kutu(-1.5, -0.5, 0, 1.5, 0.5, 0.75, R.acik)], [kutu(-1.5, -0.45, 0.75, -0.55, 0.45, 1.75, R.beyaz)], [silindirX(0.32, -0.55, -0.35, R.celik, 24), tasi(0, 0, 1.25)], [silindirX(0.09, -0.35, 0.8, R.acik, 14), tasi(0, 0, 1.25)],
-    [kutu(0.8, -0.3, 0.75, 1.35, 0.3, 1.45, R.beyaz)], [silindirY(0.24, -0.62, -0.56, R.acik, 22), tasi(1.0, 0, 0.42)], [silindirY(0.05, -0.62, -0.5, R.celik, 10), tasi(1.0, 0, 0.42)], [silindirY(0.13, -0.48, -0.45, R.acik, 18), tasi(-1.02, 0, 1.4)]);
   S.paket = kutu(-0.15, -0.15, -0.15, 0.15, 0.15, 0.15, R.yesil);
 
   // --- Kameralı kontrol bandı ---
@@ -193,12 +191,18 @@ const Model = (() => {
     return s.ekle(cizgiler(l));
   }
   S.gHucre = guverte(-4.8, 4.8, -3.6, 3.6); S.gPano = guverte(-2.4, 2.4, -1, 1);
-  S.gPres = guverte(-2.4, 3.2, -1.8, 1.8); S.gEski = guverte(-2.2, 2.2, -1.3, 1.3); S.gMes = guverte(-2, 2, -1.4, 1.4); S.gBant = guverte(-6.8, 6.8, -1.6, 2.4);
+  S.gPres = guverte(-2.4, 3.2, -1.8, 1.8); S.gMes = guverte(-2, 2, -1.4, 1.4); S.gBant = guverte(-6.8, 6.8, -1.6, 2.4);
   S.kisaHat = hatYap(-4.8, 4.8, 1.6);
   S.projektor = topla([torna([[0, -0.5], [0.7, -0.5], [0.9, -0.2], [0.9, 0], [0.55, 0.12], [0, 0.12]], R.beyaz, 32)], [torna([[0, 0.12], [0.5, 0.12], [0.5, 0.15], [0, 0.15]], R.mavi, 32)]);
   // HMI ekranı: panonun önüne oturur
   S.hmi = topla([kutu(-0.27, -0.335, 1.23, 0.09, -0.32, 1.52, R.mavi)]);
   S.hmiSatir = topla(...[0, 1, 2].map(i => [kutu(-0.24, -0.342, 1.27 + i * 0.08, -0.24 + [0.28, 0.2, 0.12][i], -0.335, 1.31 + i * 0.08, R.beyaz)]));
+
+  // Uyarı lambası direği ve emniyet kapısı. Kapı kanadı x = 0'daki menteşeden açılır
+  S.lambaDirek = topla([silindir(0.03, 0.3, R.celik, 10), tasi(0.34, 0, 2.0)]); S.lambaBas = topla([silindir(0.075, 0.24, R.yesil, 16), tasi(0.34, 0, 2.3)]);
+  S.kapiCerceve = topla([kutu(-0.1, -0.05, 0, 0, 0.05, 2.15, R.sari)], [kutu(1.4, -0.05, 0, 1.5, 0.05, 2.15, R.sari)], [kutu(-0.1, -0.05, 2.05, 1.5, 0.05, 2.15, R.sari)], [kutu(1.36, -0.12, 1.05, 1.52, -0.05, 1.3, R.ikincil)]);
+  S.kapiKanat = topla([kutu(0.02, -0.03, 0.1, 0.09, 0.03, 2.0, R.acik)], [kutu(1.31, -0.03, 0.1, 1.38, 0.03, 2.0, R.acik)], [kutu(0.09, -0.03, 0.1, 1.31, 0.03, 0.17, R.acik)], [kutu(0.09, -0.03, 1.93, 1.31, 0.03, 2.0, R.acik)], [kutu(0.09, -0.03, 1.0, 1.31, 0.03, 1.07, R.acik)],
+    ...Array.from({ length: 6 }, (_, i) => [kutu(0.25 + i * 0.18, -0.012, 0.17, 0.274 + i * 0.18, 0.012, 1.93, R.celik)]));
 
   // --- Vardiya molası: bardak, anahtar, dambıl ---
   S.bardak = topla([torna([[0, 0], [0.26, 0], [0.32, 0.72], [0.28, 0.72], [0.24, 0.1], [0, 0.1]], R.beyaz, 32)], [silindir(0.272, 0.02, R.kahve, 32), tasi(0, 0, 0.6)],

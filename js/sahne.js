@@ -62,11 +62,10 @@ const Uzay = (() => {
     simcotec: { gun: [-125, 36], golge: 11, arac: [-3, 8.5, 1.8, -20], kam: [
       { s: -36, e: 24, u: 24, en: 16.5, boy: 10.4, h: [1.6, 0, 0.6] },
       { s: 27, e: 27, u: 12, en: 8, boy: 5.8, h: [-0.2, -0.2, 1.0] },
-      { s: 14, e: 13, u: 11, en: 6.6, boy: 4.8, h: [8.3, -3.4, 1.3] },
+      { s: -30, e: 17, u: 16, en: 9.6, boy: 6.6, h: [5.2, -2.2, 1.3] }, // hem pano hem hat görünür: HMI hattı yönetir
       { s: -30, e: 26, u: 27, en: 15, boy: 10, h: [1.2, 11, 0] }] },
     toyotetsu: { gun: [-130, 42], golge: 9, arac: [7.5, 2.1, -2.3, -26], kam: [
       { s: 24, e: 13, u: 27, en: 18, boy: 11.4, h: [6.2, 1.6, 2.0] },
-      { s: -34, e: 19, u: 17, en: 11.4, boy: 7.6, h: [-4.4, 2.6, 0.8] },
       { s: -28, e: 25, u: 14, en: 8.6, boy: 6.2, h: [24.6, 2, 0.4] },
       { s: 52, e: 22, u: 42, en: 27, boy: 16, h: [8, 2, 0.8] }] },
     yetkinlikler: { gun: [-140, 34], golge: 5, arac: [-6, -10, -4, -8], kam: TAKIM.map(t => ({ s: t.s, e: t.e, u: 80, en: 47, boy: 31, h: t.h })) },
@@ -79,6 +78,8 @@ const Uzay = (() => {
   const w = {}; // her adımın etkinliği, 0-1 arası yumuşak geçer
   const E = ad => w[ad] || 0;
   let t = 0;
+  // Temsili HMI: sayfadaki ekran Simcotec hattını çalıştırır, durdurur ve emniyet kapısını açar
+  const hmi = { calis: true, kapi: false, renk: 'yesil', akis: 1, aci: 0 };
   const sahte = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
   const salin = (h, g, f = 0) => Math.sin(t * h + f) * g;
   // Bir istasyonun parçalarını dünyadaki yerine taşır
@@ -151,7 +152,7 @@ const Uzay = (() => {
       // Gövdeler hücreden kesintisiz geçer. 2. adımda robotlar parça durmadan girer, çevrim %30 kısalır
       const n = Math.floor(cevrim), p = cevrim - n, on = yumusak(e2, 0.2, 1) * 0.13;
       const gecis = yumusak(p, 0, 0.3), yak = yumusak(p, 0.27 - on, 0.38 - on) * (1 - yumusak(p, 0.8 + on * 0.6, 0.93 + on * 0.4)), sup = rampa(p, 0.4 - on, 0.78);
-      const kaynak = yak > 0.96 && sup > 0 && sup < 1;
+      const kaynak = hmi.calis && yak > 0.96 && sup > 0 && sup < 1, durumR = { yesil: YESIL, sari: AMBER, kirmizi: KIRMIZI }[hmi.renk];
       kur(l, M, q => {
         q.push({ s: S.gHucre }, { s: S.kisaHat }, { s: S.portal, m: tasi(-4.2, 0, 0) }, { s: S.portal, m: tasi(4.2, 0, 0) });
         hucre(q, 0, yak, sup);
@@ -164,8 +165,10 @@ const Uzay = (() => {
         q.push({ s: S.gPano, m: tasi(8.3, -3.0, 0) }, { s: S.kafes6, m: carp(tasi(4.2, -2.6, -0.5), olcek(0.5)) });
         for (let i = 0; i < 3; i++) {
           const T = tasi(6.85 + i * 1.45, -2.9, 0), y = yumusak(e3, 0.15 + i * 0.22, 0.4 + i * 0.22);
-          q.push({ s: S.pano, m: T }, { s: S.hmi, m: T, parla: 0.25 + 1.3 * y }, { s: S.hmiSatir, m: T, parla: 1.6 * y });
+          q.push({ s: S.pano, m: T }, { s: S.hmi, m: T, parla: 0.25 + 1.3 * y, boya: [...R[hmi.renk], hmi.renk === 'yesil' ? 0 : 0.9] }, { s: S.hmiSatir, m: T, parla: 1.6 * y }, { s: S.lambaDirek, m: T }, { s: S.lambaBas, m: T, boya: [...R[hmi.renk], 1], parla: 0.9 });
         }
+        // Emniyet kapısı
+        q.push({ s: S.kapiCerceve, m: tasi(3.05, -3.48, 0) }, { s: S.kapiKanat, m: carp(tasi(3.05, -3.48, 0), donZ(-105 * D * hmi.aci)), boya: [...R.kirmizi, 0.75 * hmi.aci] });
         for (const x of [-1, 1]) q.push({ s: S.kanat, m: carp(tasi(x * 4.8, 2.4, -1.1), donZ(x > 0 ? 0 : Math.PI), donX(x * -16 * D)) });
         q.push({ s: S.modul, m: carp(tasi(0, 2.2, -1.9)) });
       });
@@ -193,19 +196,18 @@ const Uzay = (() => {
         }
         isikKaynagi = { p: nokta(M, [0, -1.3, RAY + 1.1]), r: [1.1, 1.5, 2.3].map(v => v * (0.6 + 0.4 * sahte(Math.floor(t * 24)))) };
       }
-      for (const x of [-4.6, 4.6]) lamba(I, nokta(M, [x, -3.5, 0.08]), YESIL, 0.45, 0.8);
+      for (const x of [-4.6, 4.9]) lamba(I, nokta(M, [x, -3.5, 0.08]), durumR, 0.45, 0.8);
+      for (let i = 0; i < 3; i++) lamba(I, nokta(M, [7.19 + i * 1.45, -2.9, 2.42]), durumR, 0.55, hmi.renk === 'yesil' ? 0.6 : 0.65 + 0.35 * Math.sin(t * 7));
       lamba(I, nokta(M, [11.2, 2.4, -1.1]), KIRMIZI, 0.7, yanson(1, 2.4)); lamba(I, nokta(M, [-11.2, 2.4, -1.1]), KIRMIZI, 0.7, yanson(1, 2.4));
     },
 
     toyotetsu(l, I) {
-      const o = O.toyotetsu, M = tasi(...o), e = [0, 1, 2, 3, 4].map(i => i ? E('toyotetsu-' + i) : 0), genel = Math.max(e[1], e[2], e[4]);
-      const P = tasi(0, 0, 0), ES = tasi(-8.6, 5.2, -1.2), RO = [6.2, 6.4, 5.0], ME = tasi(13, 3.4, 0), BA = tasi(24.6, 2, -0.6);
+      const o = O.toyotetsu, M = tasi(...o), e1 = E('toyotetsu-1'), e2 = E('toyotetsu-2'), genel = Math.max(e1, E('toyotetsu-3'));
+      const RO = [6.2, 6.4, 5.0], ME = tasi(13, 3.4, 0), BA = tasi(24.6, 2, -0.6);
       const c = t / 1.7, v = c % 1, koc = yumusak(v, 0, 0.16) * (1 - yumusak(v, 0.24, 0.6));
-      const bagli = Math.max(yumusak(e[2], 0.3, 0.9), yumusak(e[3], 0, 0.3), yumusak(e[4], 0, 0.3)); // eski makine sisteme bağlandı mı
       kur(l, M, q => {
         q.push({ s: S.gPres }, { s: S.presGovde, m: tasi(-0.6, 0, 0) }, { s: S.presKoc, m: tasi(-0.6, 0, -0.73 * koc) }, { s: S.pano, m: tasi(2.2, 0.5, 0) }, { s: S.hmi, m: tasi(2.2, 0.5, 0), parla: 1.2 }, { s: S.hmiSatir, m: tasi(2.2, 0.5, 0), parla: 1.4 });
         q.push({ s: S.kanat, m: carp(tasi(-1, 1.8, -0.5), donZ(Math.PI / 2), donX(20 * D)) });
-        q.push({ s: S.gEski, m: ES }, { s: S.eski, m: ES, boya: [...R.ikincil, 0.72 * (1 - bagli)] }, { s: S.canak, m: carp(ES, tasi(1.6, 0.9, 0.35), donX(-10 * D), donY(50 * D), olcek(0.34)), boya: [...R.ikincil, 0.72 * (1 - bagli)] });
         // OPC UA aktarma uydusu
         const U = carp(tasi(...RO), donZ(20 * D + salin(0.2, 0.06)), donY(-8 * D));
         q.push({ s: S.modul, m: carp(U, olcek(0.62)) }, { s: S.canak, m: carp(U, tasi(-0.6, 0, -0.95), donY(Math.PI + 0.5), olcek(0.7)) }, { s: S.canak, m: carp(U, tasi(0.8, 0, -0.95), donY(Math.PI - 0.5), olcek(0.7)) },
@@ -216,18 +218,15 @@ const Uzay = (() => {
         q.push({ s: S.modul, m: carp(ME, tasi(0, 0.6, -1.2), olcek(0.8)) });
       });
       // Veri paketleri: makine -> OPC UA -> MES
-      const PR = nokta(M, [2.2, 0.5, 2.1]), RU = nokta(M, ekle(RO, [0, 0, -1.3])), MS = nokta(M, [13, 3.4, 3.6]), EM = nokta(M, [-6.6, 6.0, -0.4]);
+      const PR = nokta(M, [2.2, 0.5, 2.1]), RU = nokta(M, ekle(RO, [0, 0, -1.3])), MS = nokta(M, [13, 3.4, 3.6]);
       const kavis = (a, b, y) => u => { const k = git3(a, b, u); k[2] += Math.sin(Math.PI * u) * y; return k; };
-      const yol = [[kavis(PR, RU, 0.9), 1], [kavis(RU, MS, 1.1), 1], [kavis(EM, PR, 2.2), bagli]];
-      yol.forEach(([f, g], k) => {
-        const N = 16, a = (0.16 + 0.4 * genel) * (0.25 + 0.75 * g);
-        for (let i = 0; i < N; i++) l.push(hat(f(i / N), f((i + 1) / N), { a, renk: g > 0.5 ? YESIL : MAVI, kal: 1.4, kesik: g > 0.5 ? 0 : 5 }));
-        if (g > 0.5) for (let i = 0; i < 2; i++) { const u = (c * 0.5 + i * 0.5 + k * 0.17) % 1, q = f(u); l.push({ s: S.paket, m: carp(tasi(...q), donZ(t + i), donX(t * 0.8), olcek(0.85)), parla: 1.3 }); lamba(I, q, YESIL, 1.1, 0.7); }
+      [kavis(PR, RU, 0.9), kavis(RU, MS, 1.1)].forEach((f, k) => {
+        const N = 16;
+        for (let i = 0; i < N; i++) l.push(hat(f(i / N), f((i + 1) / N), { a: 0.16 + 0.4 * genel, renk: YESIL, kal: 1.4 }));
+        for (let i = 0; i < 2; i++) { const u = (c * 0.5 + i * 0.5 + k * 0.17) % 1, q = f(u); l.push({ s: S.paket, m: carp(tasi(...q), donZ(t + i), donX(t * 0.8), olcek(0.85)), parla: 1.3 }); lamba(I, q, YESIL, 1.1, 0.7); }
       });
-      const gz = Math.max(e[1], e[2]) * (1 - e[3]);
-      etiket.pres = [nokta(M, [-0.6, 0, 3.95]), gz]; etiket.opc = [nokta(M, ekle(RO, [0, 0, 1.0])), e[1]]; etiket.mes = [nokta(M, [13, 3.4, 4.0]), e[1]]; etiket.eski = [nokta(M, [-8.6, 5.2, 1.1]), e[2]];
+      etiket.pres = [nokta(M, [-0.6, 0, 3.95]), e1]; etiket.opc = [nokta(M, ekle(RO, [0, 0, 1.0])), e1]; etiket.mes = [nokta(M, [13, 3.4, 4.0]), e1];
       lamba(I, nokta(M, [-0.6, -0.95, 3.2]), YESIL, 0.4, 0.9); lamba(I, nokta(M, ekle(RO, [0, 0, 0.8])), KIRMIZI, 0.6, yanson(1, 2.2));
-      if (bagli > 0.05) lamba(I, nokta(M, [-9.6, 4.6, 0.7]), YESIL, 0.45, bagli);
 
       // Kameralı kontrol bandı. Hatalı parça banttan itilir ve boşlukta süzülür
       const X = carp(M, BA), tau = t / 1.9, tam = Math.floor(tau), k = yumusak(tau - tam, 0, 0.55), dur = tau - tam > 0.55, hata = j => sahte(j * 3 + 1) < 0.27;
@@ -244,10 +243,10 @@ const Uzay = (() => {
         q.push({ s: S.itici, m: tasi(4, 0.55 - 1.2 * it, 1.1) });
       });
       const j = tam, kusur = hata(j), an = dur ? yumusak(tau - tam, 0.68, 0.74) * (1 - yumusak(tau - tam, 0.94, 1)) : 0, rk = an > 0.05 ? (kusur ? KIRMIZI : YESIL) : MAVI;
-      const uc = nokta(X, [0, 0, 2.42]), kose = [[-0.95, -0.66, 0.92], [0.95, -0.66, 0.92], [0.95, 0.66, 0.92], [-0.95, 0.66, 0.92]].map(q => nokta(X, q)), ka = 0.3 + 0.6 * e[3];
+      const uc = nokta(X, [0, 0, 2.42]), kose = [[-0.95, -0.66, 0.92], [0.95, -0.66, 0.92], [0.95, 0.66, 0.92], [-0.95, 0.66, 0.92]].map(q => nokta(X, q)), ka = 0.3 + 0.6 * e2;
       kose.forEach((q, i) => l.push(hat(uc, q, { a: ka * 0.6, renk: rk, kal: 1.2 }), hat(q, kose[(i + 1) % 4], { a: ka, renk: rk, kal: 2 })));
       lamba(I, uc, rk, 0.7, 0.9);
-      etiket.ok = [nokta(X, [0, 0, 3.75]), e[3] * an * (kusur ? 0 : 1)]; etiket.nok = [nokta(X, [0, 0, 3.75]), e[3] * an * (kusur ? 1 : 0)];
+      etiket.ok = [nokta(X, [0, 0, 3.75]), e2 * an * (kusur ? 0 : 1)]; etiket.nok = [nokta(X, [0, 0, 3.75]), e2 * an * (kusur ? 1 : 0)];
     },
 
     yetkinlikler(l, I) {
@@ -349,7 +348,9 @@ const Uzay = (() => {
   // ---------- Kare ----------
   let oncekiGoz = null;
   function kare(dt, oynat) {
-    if (oynat) { t += dt; rotor += dt * (2.2 * E('universite-1') + 1.6 * E('universite-2') + 0.3); cevrim += dt / (7 / (1 + 0.3 * E('simcotec-2'))); }
+    if (oynat) { t += dt; rotor += dt * (2.2 * E('universite-1') + 1.6 * E('universite-2') + 0.3); cevrim += hmi.akis * dt / (7 / (1 + 0.3 * E('simcotec-2'))); }
+    hmi.akis = hmi.calis ? Math.min(1, hmi.akis + dt * 2) : Math.max(0, hmi.akis - dt * 5);
+    hmi.aci = hmi.kapi ? Math.min(1, hmi.aci + dt * 2.5) : Math.max(0, hmi.aci - dt * 2.5);
     // Etkinlikler: seçili adım 1'e, diğerleri 0'a yaklaşır
     const secili = DUR[konum.d] + '-' + (konum.a + 1), hazir = !ucus || ucus.t > (ucus.istasyon ? 0.62 : 0.3);
     for (const d of DUR) for (let i = 1; i <= DURAK[d].kam.length; i++) { const ad = d + '-' + i, h = ad === secili && hazir ? 1 : ad === secili ? E(ad) : 0; w[ad] = E(ad) + (h - E(ad)) * (1 - Math.exp(-dt * (h ? 2.1 : 3.2))); if (Math.abs(h - w[ad]) < 0.002) w[ad] = h; }
@@ -397,8 +398,11 @@ const Uzay = (() => {
     git: gitDurak,
     bak(ds, de) { bakis.hs += ds; bakis.he = Math.max(-28, Math.min(50, bakis.he + de)); },
     fareYeri(x, y) { fare.hx = x; fare.hy = y; },
+    // HMI ile hat arasındaki bağ. renk: yesil, sari, kirmizi
+    hatDurumu(calis, kapi, renk) { Object.assign(hmi, { calis, kapi, renk }); },
+    govdeSayisi: () => Math.floor(cevrim),
     kare, ucuyor: () => !!ucus,
-    oturdu: () => Object.values(w).every(v => v === 0 || v === 1) && acilis === 1 && Math.abs(bakis.hs - bakis.s) + Math.abs(bakis.he - bakis.e) + Math.abs(fare.hx - fare.x) + Math.abs(fare.hy - fare.y) < 0.01,
+    oturdu: () => hmi.aci === +hmi.kapi && Object.values(w).every(v => v === 0 || v === 1) && acilis === 1 && Math.abs(bakis.hs - bakis.s) + Math.abs(bakis.he - bakis.e) + Math.abs(fare.hx - fare.x) + Math.abs(fare.hy - fare.y) < 0.01,
     keskinlik(k) { if (!cizer) return 0; if (k) cizer.olcek = k; return cizer.olcek; }
   };
 })();

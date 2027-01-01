@@ -21,7 +21,7 @@
     $('#dil').setAttribute('aria-label', yeni === 'tr' ? 'Switch to English' : 'Türkçeye geç');
     try { localStorage.setItem('dil', yeni); } catch (hata) { /* gizli sekmede olabilir */ }
     for (const e of Object.values(etiketler)) e.yaz();
-    dugmeler(); yaz();
+    dugmeler(); yaz(); hmiYaz();
   }
 
   // ---------- 3B noktaların etiketleri ----------
@@ -37,7 +37,7 @@
     etiketler[ad] = { el, gorunur: false, yaz() { yazi.textContent = dil === 'en' && en ? en : tr; this.en = 0; } };
   }
   etiketKur('obc', 'OBC'); etiketKur('batarya', 'Batarya', 'Battery'); etiketKur('izolasyon', 'İzolasyon izleme', 'Insulation monitoring');
-  etiketKur('pres', 'Pres ve PLC', 'Press and PLC'); etiketKur('opc', 'OPC UA'); etiketKur('mes', 'MES'); etiketKur('eski', 'Eski makine', 'Older machine');
+  etiketKur('pres', 'Pres ve PLC', 'Press and PLC'); etiketKur('opc', 'OPC UA'); etiketKur('mes', 'MES');
   etiketKur('ok', 'OK', null, 'karar iyi'); etiketKur('nok', 'NOK', null, 'karar kotu');
 
   let yer = { x: 0, y: 0, w: 1, h: 1 }, W = 1, H = 1, dar = false;
@@ -76,9 +76,11 @@
     baglar.forEach((b, i) => { if (i === d) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.parentElement.classList.toggle('gecti', i < d); });
     if (degisti || aninda) {
       clearTimeout(zaman);
-      duraklar.forEach(e => e.classList.remove('acik'));
-      const goster = () => { duraklar[d].classList.add('acik'); duraklar[d].scrollTop = 0; };
-      if (sure) zaman = setTimeout(goster, sure * 0.6); else goster();
+      duraklar.forEach(e => e.classList.remove('acik', 'yolda'));
+      duraklar[d].scrollTop = 0;
+      const goster = () => { duraklar[d].classList.add('acik'); duraklar[d].classList.remove('yolda'); };
+      // Uçarken durağın ilk cümlesi okunur, varınca altına anlatının kalanı gelir
+      if (sure) { duraklar[d].classList.add('yolda'); zaman = setTimeout(goster, sure * 0.62); } else goster();
     } else if (adimlar[d][a]) {
       // Aynı durakta: açılan adım görünür alanda kalsın
       clearTimeout(zaman);
@@ -89,6 +91,7 @@
     }
     const adres = '#' + duraklar[d].id + (a ? '-' + (a + 1) : '');
     if (gecmis && location.hash !== adres) { try { history[degisti ? 'pushState' : 'replaceState'](null, '', adres); } catch (hata) { /* dosyadan açılınca adres değişmeyebilir */ } }
+    if (duraklar[d].id !== 'simcotec' || a !== 2) hmiSifirla();
     yaz(); uyandir();
   }
   const ileri = () => { const { d, a } = konum; if (a < say[d] - 1) git(d, a + 1); else if (d < duraklar.length - 1) git(d + 1, 0); };
@@ -97,6 +100,37 @@
     const [, id, n] = location.hash.match(/^#([a-z]+)(?:-(\d))?$/) || [], d = duraklar.findIndex(e => e.id === id);
     git(d < 0 ? 0 : d, n ? n - 1 : 0, { gecmis: false, ...sec });
   }
+
+  // ---------- Temsili HMI: Simcotec'in 3. adımındaki ekran sahnedeki hattı yönetir ----------
+  const HMI = {
+    durum: { calisiyor: ['Çalışıyor', 'Running', 'yesil'], durdu: ['Durdu', 'Stopped', 'sari'], hazir: ['Hazır', 'Ready', 'sari'], ariza: ['Arıza', 'Fault', 'kirmizi'] },
+    mesaj: {
+      ilk: ['Bu ekran sahnedeki hatta bağlı. Kapıyı açın, sonra hattı yeniden çalıştırmayı deneyin.', 'This screen runs the line in the scene. Open the door, then try to get the line going again.'],
+      calisiyor: ['Hat otomatikte çalışıyor.', 'The line is running in automatic.'],
+      durdu: ['Hat durdu. Devam etmek için Başlat’a basın.', 'The line is stopped. Press Start to continue.'],
+      kapi: ['Kapı 1 açık. Hat güvenlik için durdu.', 'Door 1 is open. The line stopped for safety.'],
+      kapat: ['Kapı hâlâ açık. Önce kapıyı kapatın.', 'The door is still open. Close it first.'],
+      resetle: ['Kapı kapalı. Arızayı silmek için Reset’e basın.', 'The door is closed. Press Reset to clear the fault.'],
+      hazir: ['Arıza silindi. Hat Başlat’ı bekliyor.', 'Fault cleared. The line is waiting for Start.'],
+      bos: ['Silinecek arıza yok.', 'There is no fault to clear.'],
+      tamam: ['Hat yeniden çalışıyor. Her hatta aynı sıra: kapı, Reset, Başlat.', 'The line is running again. Same order on every line: door, Reset, Start.']
+    }
+  };
+  let hmi = { durum: 'calisiyor', mesaj: 'ilk', kapi: false }, sayi = -1;
+  function hmiYaz() {
+    const i = dil === 'en' ? 1 : 0, { durum, mesaj, kapi } = hmi, sira = durum === 'ariza' ? (kapi ? 'kapi' : 'reset') : durum === 'calisiyor' ? '' : 'baslat';
+    $('#hmi').dataset.renk = HMI.durum[durum][2];
+    $('#hmi-durum').textContent = HMI.durum[durum][i];
+    $('#hmi-mesaj').textContent = HMI.mesaj[mesaj][i];
+    $('#hmi-kapi').textContent = [['Kapıyı aç', 'Open door'], ['Kapıyı kapat', 'Close door']][+kapi][i];
+    for (const b of ['kapi', 'reset', 'baslat']) $('#hmi-' + b).classList.toggle('sirada', b === sira); // sıradaki düğme yanar
+  }
+  function hmiKur(yeni) { Object.assign(hmi, yeni); Uzay.hatDurumu(hmi.durum === 'calisiyor', hmi.kapi, HMI.durum[hmi.durum][2]); hmiYaz(); uyandir(); }
+  function hmiSifirla() { if (hmi.mesaj !== 'ilk') hmiKur({ durum: 'calisiyor', mesaj: 'ilk', kapi: false }); }
+  $('#hmi-kapi').addEventListener('click', () => hmiKur(hmi.kapi ? { kapi: false, mesaj: 'resetle' } : { kapi: true, durum: 'ariza', mesaj: 'kapi' }));
+  $('#hmi-reset').addEventListener('click', () => hmiKur(hmi.kapi ? { mesaj: 'kapat' } : hmi.durum === 'ariza' ? { durum: 'hazir', mesaj: 'hazir' } : { mesaj: 'bos' }));
+  $('#hmi-baslat').addEventListener('click', () => hmiKur(hmi.durum === 'ariza' ? { mesaj: hmi.kapi ? 'kapat' : 'resetle' } : { durum: 'calisiyor', mesaj: hmi.durum === 'hazir' ? 'tamam' : 'calisiyor' }));
+  $('#hmi-durdur').addEventListener('click', () => { if (hmi.durum === 'calisiyor') hmiKur({ durum: 'durdu', mesaj: 'durdu' }); });
 
   // ---------- Çizim döngüsü ----------
   let once = 0, dongude = false, sonDokunus = 0, yavas = [], tur = 0, net = [1, 1];
@@ -112,6 +146,7 @@
     if (ara < 400 && yavas.push(ara) === 14) { if (yavas.sort((x, y) => x - y)[7] > (u ? 27 : 60)) net[u] = Math.max(0.7, net[u] * 0.8); yavas = []; }
     Uzay.keskinlik(net[u]);
     const s = Uzay.kare(dt, oynat);
+    if (sayi !== Uzay.govdeSayisi()) $('#hmi-sayi').textContent = sayi = Uzay.govdeSayisi();
     etiketCiz(s); kok.style.setProperty('--r', s.r.toFixed(3));
     // Hareket kapalıysa ya da 90 saniyedir dokunulmadıysa çizmeyi bırak
     if (bos && (!oynat || an - sonDokunus > 90000)) { dongude = false; return; }

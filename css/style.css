@@ -112,6 +112,8 @@ html:not(.js) .adim h3 button{color:var(--yazi);cursor:default}
 .js .ic>div{overflow:hidden;min-height:0;padding-block:0}
 .js .ic>div::after{content:"";display:block;height:16px}
 .js .adim.acik .ic{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1),visibility 0s}
+/* Kapalı durağın açık adımı görünmese de tıklamayı kapardı */
+.js .durak:not(.acik) .ic{visibility:hidden}
 
 /* 3B noktaların etiketleri */
 #etiketler{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}

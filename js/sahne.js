@@ -1,3 +1,4 @@
+/*! © 2027 Ali Efe Uçak. Tüm hakları saklıdır. Kopyalanması ve yeniden yayınlanması izne bağlıdır. https://aliefeucak.com.tr */
 /*
   Uzay sahnesi: istasyonların yeri, her adımın kamerası ve aradaki uçuş.
 

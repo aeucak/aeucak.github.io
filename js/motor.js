@@ -1,3 +1,4 @@
+/*! © 2027 Ali Efe Uçak. Tüm hakları saklıdır. Kopyalanması ve yeniden yayınlanması izne bağlıdır. https://aliefeucak.com.tr */
 /*
   3B çizim motoru: WebGL2, kütüphane yok.
 

@@ -1,3 +1,4 @@
+/*! © 2027 Ali Efe Uçak. Tüm hakları saklıdır. Kopyalanması ve yeniden yayınlanması izne bağlıdır. https://aliefeucak.com.tr */
 /*
   Makine modelleri: robot, araç gövdesi, pres, motor, bant ve uzay istasyonu parçaları.
   Hepsi geometri.js ile kurulur, hiçbiri gerçek bir markanın modeli değildir.

@@ -1,8 +1,15 @@
+/*! © 2027 Ali Efe Uçak. Tüm hakları saklıdır. Kopyalanması ve yeniden yayınlanması izne bağlıdır. https://aliefeucak.com.tr */
 /*
   Gezinme: ok tuşları, fare tekerleği, rota çubuğu, geri/ileri düğmeleri ve parmakla kaydırma aynı yere bağlanır: git(durak, adım).
   Adres her durakta değişir (#simcotec, #simcotec-2), tarayıcının geri tuşu çalışır.
 */
 (() => {
+  // Başka bir site bu sayfayı kendi içinde gösterirse içerik yerine sitenin asıl adresi çıkar
+  if (window.top !== window.self) {
+    const a = document.createElement('a');
+    a.className = 'buton'; a.target = '_top'; a.href = document.querySelector('link[rel=canonical]').href; a.textContent = new URL(a.href).host;
+    document.body.replaceChildren(a); return;
+  }
   const kok = document.documentElement, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const az = matchMedia('(prefers-reduced-motion: reduce)');
   const tuval = $('#uzay'), duraklar = $$('.durak'), baglar = $$('.rota li a'), simdi = $('#simdi'), kap = $('#etiketler');

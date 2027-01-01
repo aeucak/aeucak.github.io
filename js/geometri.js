@@ -1,3 +1,4 @@
+/*! © 2027 Ali Efe Uçak. Tüm hakları saklıdır. Kopyalanması ve yeniden yayınlanması izne bağlıdır. https://aliefeucak.com.tr */
 /*
   Katı cisim geometrisi: kutu, silindir, prizma, torna... Kütüphane yok.
   Eksenler: x ileri, y sola, z yukarı. Birim yaklaşık 1 metre.

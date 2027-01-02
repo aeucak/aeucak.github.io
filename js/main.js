@@ -120,7 +120,7 @@
       resetle: ['Kapı kapalı. Arızayı silmek için Reset’e basın.', 'The door is closed. Press Reset to clear the fault.'],
       hazir: ['Arıza silindi. Hat Başlat’ı bekliyor.', 'Fault cleared. The line is waiting for Start.'],
       bos: ['Silinecek arıza yok.', 'There is no fault to clear.'],
-      tamam: ['Hat yeniden çalışıyor. Her hatta aynı sıra: kapı, Reset, Başlat.', 'The line is running again. Same order on every line: door, Reset, Start.']
+      tamam: ['Hat yeniden çalışıyor.', 'The line is running again.']
     }
   };
   let hmi = { durum: 'calisiyor', mesaj: 'ilk', kapi: false }, sayi = -1;
